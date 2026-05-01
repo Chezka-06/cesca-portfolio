@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cesca | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --soft-pink: #fbc2eb;
+            --soft-blue: #a6c1ee;
+            --pastel-purple: #c2afd7;
+            --vibrant-purple: #7e57c2;
+            --deep-purple: #4a148c;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.5);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: url("Assets/mainBackground.png") no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+    
+        .portfolio-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            width: 100%;
+            max-width: 1200px;
+            max-height: 90vh;
+            border-radius: 60px; 
+            border: 2px solid var(--glass-border);
+            overflow-y: auto;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+        }
+
+       
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 60px;
+        }
+
+        .logo {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--deep-purple);
+            text-decoration: none;
+        }
+
+        .logo span { color: var(--soft-blue); }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+
+        nav a:hover { color: var(--vibrant-purple); }
+
+      
+        .section-header {
+            text-align: center;
+            padding: 40px 20px 50px;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 4rem; 
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--deep-purple), var(--vibrant-purple), var(--soft-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+            margin-bottom: 5px;
+            filter: drop-shadow(0 5px 15px rgba(126, 87, 194, 0.2));
+            animation: titleFloat 6s ease-in-out infinite;
+        }
+
+        .section-subtitle {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            color: #888;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 4px; 
+            margin-top: 10px;
+            display: inline-block;
+            position: relative;
+        }
+
+        .section-subtitle::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 3px;
+            background: var(--soft-pink);
+            border-radius: 10px;
+            box-shadow: 0 0 10px var(--soft-pink);
+        }
+
+        @keyframes titleFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+    
+        .category-header {
+            margin: 40px 60px 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--soft-pink);
+        }
+
+        .category-header h3 {
+            font-family: 'Fredoka', sans-serif;
+            color: var(--vibrant-purple);
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+       
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            padding: 0 60px 40px;
+        }
+
+        .project-card-item {
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            border: 2px solid var(--glass-border);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .project-card-item:hover { transform: translateY(-8px); }
+
+   
+        .carousel-container {
+            position: relative;
+            height: 240px;
+            overflow: hidden;
+            background: var(--soft-blue);
+        }
+
+        .carousel-slide {
+            display: flex;
+            height: 100%;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .carousel-slide img {
+            min-width: 100%;
+            height: 100%;
+            object-fit: cover;
+            cursor: zoom-in;
+        }
+
+        .prev, .next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.9);
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            color: var(--vibrant-purple);
+            font-weight: bold;
+            z-index: 5;
+            transition: 0.2s;
+        }
+        .prev { left: 15px; }
+        .next { right: 15px; }
+        .prev:hover, .next:hover { background: var(--vibrant-purple); color: white; }
+
+        /* Project Text */
+        .project-info {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .status-badge {
+            background: var(--soft-pink);
+            color: var(--deep-purple);
+            font-size: 0.75rem;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        .project-info h4 {
+            font-family: 'Fredoka', sans-serif;
+            color: var(--deep-purple);
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+
+        .project-info p {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.5;
+        }
+
+     
+        #lightbox-overlay {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+            cursor: zoom-out;
+        }
+
+        #lightbox-overlay img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease;
+        }
+
+        #lightbox-overlay .prev, #lightbox-overlay .next {
+            font-size: 2rem;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+      
+        .portfolio-card::-webkit-scrollbar { width: 8px; }
+        .portfolio-card::-webkit-scrollbar-thumb {
+            background: var(--soft-pink);
+            border-radius: 10px;
+        }
+
+            
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+  
+        .portfolio-card {
+            animation: fadeIn 0.8s ease-out;
+        }
+
+     
+        .fade-out {
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        @media (max-width: 768px) {
+            nav { padding: 20px; flex-direction: column; gap: 15px; }
+            .project-grid { padding: 0 20px 40px; }
+            .category-header { margin: 30px 20px 15px; }
+            .section-title { font-size: 2.8rem; }
+            .section-subtitle { font-size: 0.8rem; letter-spacing: 2px; }
+        }
+    </style>
+</head>
+<body>
+
+
+<div id="lightbox-overlay" onclick="this.style.display='none'">
+    <button class="prev" onclick="event.stopPropagation(); changeZoom(-1)">&#10094;</button>
+    <img id="lightbox-img" src="" alt="Zoomed view" onclick="event.stopPropagation()">
+    <button class="next" onclick="event.stopPropagation(); changeZoom(1)">&#10095;</button>
+</div>
+
+<div class="portfolio-card">
+    <nav>
+        <a href="index.html" class="logo">CESCA<span>.</span></a>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="About me.html">About Me</a></li>
+            <li><a href="Portfolio.html">Portfolio</a></li>
+        </ul>
+    </nav>
+
+    <div class="section-header">
+        <h2 class="section-title">Creative Orbit</h2>
+        <p class="section-subtitle">Engineering Logic • Visual Storytelling</p>
+    </div>
+
+
+    <div class="category-header">
+        <h3><i class="fa-solid fa-laptop-code"></i> Digital Builds</h3>
+    </div>
+    <div class="project-grid">
+        <div class="project-card-item">
+            <div class="carousel-container" id="nebula-notes">
+                <div class="carousel-slide">
+                    <img src="Assets/nebulaNotes/1.png" alt="Nebula Notes UI" onclick="zoomImg(this)">
+                    <img src="Assets/nebulaNotes/2.png" alt="Nebula Notes Features" onclick="zoomImg(this)">
+                    <img src="Assets/nebulaNotes/3.png" alt="Nebula Notes Features" onclick="zoomImg(this)">
+                    <img src="Assets/nebulaNotes/4.png" alt="Nebula Notes Features" onclick="zoomImg(this)">
+                    <img src="Assets/nebulaNotes/5.png" alt="Nebula Notes Features" onclick="zoomImg(this)">
+                    <img src="Assets/nebulaNotes/6.png" alt="Nebula Notes Features" onclick="zoomImg(this)">
+                </div>
+                <button class="prev" onclick="moveSlide(-1, 'nebula-notes')">&#10094;</button>
+                <button class="next" onclick="moveSlide(1, 'nebula-notes')">&#10095;</button>
+            </div>
+            <div class="project-info">
+                <span class="status-badge">Ongoing</span>
+                <h4>Nebula Notes</h4>
+                <p>A cosmos-themed lesson viewer featuring pastel aesthetics and falling star elements.</p>
+            </div>
+        </div>
+
+        <div class="project-card-item">
+            <div class="carousel-container" id="student-reviewer">
+                <div class="carousel-slide">
+                    <img src="Assets/studentReviewer/1.png" alt="student-reviewer" onclick="zoomImg(this)">
+                    <img src="Assets/studentReviewer/2.png" alt="student-reviewer" onclick="zoomImg(this)">
+                    <img src="Assets/studentReviewer/3.png" alt="student-reviewer" onclick="zoomImg(this)">
+                    <img src="Assets/studentReviewer/4.png" alt="student-reviewer" onclick="zoomImg(this)">
+                </div>
+                <button class="prev" onclick="moveSlide(-1, 'student-reviewer')">&#10094;</button>
+                <button class="next" onclick="moveSlide(1, 'student-reviewer')">&#10095;</button>
+            </div>
+            <div class="project-info">
+                <span class="status-badge">Ongoing</span>
+                <h4>Student Reviewer</h4>
+                <p>Full-stack exam preparation tool with SQL database integration.</p>
+            </div>
+        </div>
+
+        <div class="project-card-item">
+            <div class="carousel-container" id="audit-tool">
+                <div class="carousel-slide">
+                    <img src="Assets/auditTool/1.png" alt="Search Interface" onclick="zoomImg(this)">
+                    <img src="Assets/auditTool/2.png" alt="Search Interface" onclick="zoomImg(this)">
+                    <img src="Assets/auditTool/3.png" alt="Search Interface" onclick="zoomImg(this)">
+                    <img src="Assets/auditTool/4.png" alt="Search Interface" onclick="zoomImg(this)">
+                    <img src="Assets/auditTool/5.png" alt="Search Interface" onclick="zoomImg(this)">
+                </div>
+                <button class="prev" onclick="moveSlide(-1, 'audit-tool')">&#10094;</button>
+                <button class="next" onclick="moveSlide(1, 'audit-tool')">&#10095;</button>
+            </div>
+            <div class="project-info">
+              <span class="status-badge">Ongoing</span>
+                <h4>Audit Tracker & Look-up Tool</h4>
+                <p>Technical solution for data integrity and efficient information retrieval.</p>
+            </div>
+        </div>
+    </div>
+
+   
+    <div class="category-header">
+        <h3><i class="fa-solid fa-shirt"></i> Brand & Merchandise</h3>
+    </div>
+    <div class="project-grid">
+        <div class="project-card-item">
+            <div class="carousel-container" id="sanbyaku">
+                <div class="carousel-slide">
+                    <img src="Assets/sanbyakuPrints/1.png" alt="Custom Shirt" onclick="zoomImg(this)">
+                    <img src="Assets/sanbyakuPrints/2.png" alt="Custom Shirt" onclick="zoomImg(this)">
+                    <img src="Assets/sanbyakuPrints/3.png" alt="Custom Shirt" onclick="zoomImg(this)">
+                    <img src="Assets/sanbyakuPrints/4.png" alt="Custom Shirt" onclick="zoomImg(this)">
+                </div>
+                <button class="prev" onclick="moveSlide(-1, 'sanbyaku')">&#10094;</button>
+                <button class="next" onclick="moveSlide(1, 'sanbyaku')">&#10095;</button>
+            </div>
+            <div class="project-info">
+                <h4>Sanbyaku Printing Services</h4>
+                <p>Custom apparel and canvas production featuring original graphic designs.</p>
+            </div>
+        </div>
+
+        <div class="project-card-item">
+            <div class="carousel-container" id="cheezecake">
+                <div class="carousel-slide">
+                    <img src="Assets/cheezecake/1.png" alt="E-commerce Layout" onclick="zoomImg(this)">
+                    <img src="Assets/cheezecake/2.png" alt="E-commerce Layout" onclick="zoomImg(this)">
+                    <img src="Assets/cheezecake/3.png" alt="E-commerce Layout" onclick="zoomImg(this)">
+                    <img src="Assets/cheezecake/4.png" alt="E-commerce Layout" onclick="zoomImg(this)">
+                </div>
+                <button class="prev" onclick="moveSlide(-1, 'cheezecake')">&#10094;</button>
+                <button class="next" onclick="moveSlide(1, 'cheezecake')">&#10095;</button>
+            </div>
+            <div class="project-info">
+                <h4>Cheezecake Stationery Shop</h4>
+                <p>E-commerce management and lead generation across Shopee and Facebook.</p>
+            </div>
+        </div>
+    </div>
+
+   
+    <div class="category-header">
+        <h3><i class="fa-solid fa-palette"></i> Creative Portfolio</h3>
+    </div>
+    <div class="project-grid">
+        <div class="project-card-item">
+            <div class="carousel-container" id="graphics">
+                <div class="carousel-slide">
+                    <img src="Assets/graphicDesign/1.png" alt="Visual Design" onclick="zoomImg(this)">
+                    <img src="Assets/graphicDesign/2.png" alt="Visual Design" onclick="zoomImg(this)">
+                    <img src="Assets/graphicDesign/3.png" alt="Visual Design" onclick="zoomImg(this)">
+                    <img src="Assets/graphicDesign/4.png" alt="Visual Design" onclick="zoomImg(this)">
+                    <img src="Assets/graphicDesign/5.png" alt="Visual Design" onclick="zoomImg(this)">
+                    <img src="Assets/graphicDesign/6.png" alt="Visual Design" onclick="zoomImg(this)">
+                    <img src="Assets/graphicDesign/7.png" alt="Visual Design" onclick="zoomImg(this)">
+                    <img src="Assets/graphicDesign/8.png" alt="Visual Design" onclick="zoomImg(this)">
+                </div>
+                <button class="prev" onclick="moveSlide(-1, 'graphics')">&#10094;</button>
+                <button class="next" onclick="moveSlide(1, 'graphics')">&#10095;</button>
+            </div>
+            <div class="project-info">
+                <h4>Graphic Designs</h4>
+                <p>Visual assets created using Adobe Photoshop and Canva.</p>
+            </div>
+        </div>
+
+        <div class="project-card-item">
+            <div class="carousel-container" id="arts">
+                <div class="carousel-slide">
+                    <img src="Assets/arts/1.png" alt="Digital Painting" onclick="zoomImg(this)">
+                    <img src="Assets/arts/2.png" alt="Digital Painting" onclick="zoomImg(this)">
+                    <img src="Assets/arts/3.png" alt="Digital Painting" onclick="zoomImg(this)">
+                    <img src="Assets/arts/4.png" alt="Digital Painting" onclick="zoomImg(this)">
+                    <img src="Assets/arts/5.png" alt="Digital Painting" onclick="zoomImg(this)">
+                </div>
+                <button class="prev" onclick="moveSlide(-1, 'arts')">&#10094;</button>
+                <button class="next" onclick="moveSlide(1, 'arts')">&#10095;</button>
+            </div>
+            <div class="project-info">
+                <h4>Traditional & Digital Art</h4>
+                <p>Personal explorations in illustration and mixed media.</p>
+            </div>
+        </div>
+
+        <div class="project-card-item">
+            <div class="carousel-container" id="content">
+                <div class="carousel-slide">
+                    <img src="Assets/cosplay/1.png" alt="Content Creation" onclick="zoomImg(this)">
+                    <img src="Assets/cosplay/2.png" alt="Content Creation" onclick="zoomImg(this)">
+                    <img src="Assets/cosplay/3.png" alt="Content Creation" onclick="zoomImg(this)">
+                </div>
+                <button class="prev" onclick="moveSlide(-1, 'content')">&#10094;</button>
+                <button class="next" onclick="moveSlide(1, 'content')">&#10095;</button>
+            </div>
+            <div class="project-info">
+                <h4>Content Creation</h4>
+                <p>TikTok & Facebook channel focusing on creative transformations and cosplay.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const slideIndices = {};
+    let currentZoomImages = []; 
+    let currentZoomIndex = 0;   
+
+    function moveSlide(n, projectId) {
+        if (slideIndices[projectId] === undefined) {
+            slideIndices[projectId] = 0;
+        }
+        
+        const container = document.getElementById(projectId);
+        const slideContainer = container.querySelector('.carousel-slide');
+        const images = slideContainer.querySelectorAll('img');
+        const totalSlides = images.length;
+        
+        slideIndices[projectId] += n;
+        
+        if (slideIndices[projectId] >= totalSlides) {
+            slideIndices[projectId] = 0;
+        }
+        if (slideIndices[projectId] < 0) {
+            slideIndices[projectId] = totalSlides - 1;
+        }
+        
+        const offset = -slideIndices[projectId] * 100;
+        slideContainer.style.transform = `translateX(${offset}%)`;
+    }
+
+   
+    function zoomImg(imgElement) {
+        const overlay = document.getElementById('lightbox-overlay');
+        const zoomImg = document.getElementById('lightbox-img');
+        
+        const parentSlide = imgElement.closest('.carousel-slide');
+        currentZoomImages = Array.from(parentSlide.querySelectorAll('img'));
+        currentZoomIndex = currentZoomImages.indexOf(imgElement);
+
+        zoomImg.src = imgElement.src;
+        overlay.style.display = 'flex';
+    }
+
+    function changeZoom(n) {
+        currentZoomIndex += n;
+
+        if (currentZoomIndex >= currentZoomImages.length) currentZoomIndex = 0;
+        if (currentZoomIndex < 0) currentZoomIndex = currentZoomImages.length - 1;
+
+        const zoomImg = document.getElementById('lightbox-img');
+        zoomImg.src = currentZoomImages[currentZoomIndex].src;
+    }
+
+    document.querySelectorAll('nav a').forEach(link => {
+    link.addEventListener('click', function(e) {
+        e.preventDefault(); 
+        let target = this.href;
+
+       
+        document.querySelector('.portfolio-card').classList.add('fade-out');
+
+   
+        setTimeout(() => {
+            window.location.href = target;
+        }, 500);
+        });
+    });
+</script>
+
+</body>
+</html>

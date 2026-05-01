@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me | Cesca</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --soft-pink: #fbc2eb;
+            --soft-blue: #a6c1ee;
+            --pastel-purple: #c2afd7;
+            --vibrant-purple: #7e57c2;
+            --deep-purple: #4a148c;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.5);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: url("Assets/mainBackground.png") no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .portfolio-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            width: 100%;
+            max-width: 1200px;
+            min-height: 90vh;
+            border-radius: 60px; 
+            border: 2px solid var(--glass-border);
+            overflow-y: auto;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+            position: relative;
+            padding-bottom: 60px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 60px;
+        }
+
+        .logo {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--deep-purple);
+            text-decoration: none;
+        }
+
+        .logo span { color: var(--soft-blue); }
+
+        nav ul { display: flex; list-style: none; gap: 30px; }
+        nav a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+
+        nav a:hover { color: var(--vibrant-purple); }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            padding: 0 80px 40px;
+            gap: 30px;
+        }
+
+        .profile-pic {
+            width: 140px;
+            height: 140px;
+            border-radius: 35px;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .profile-info h1 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2.2rem;
+            color: var(--deep-purple);
+            line-height: 1.2;
+        }
+
+        .profile-info p {
+            color: var(--vibrant-purple);
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .contact-pills {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .pill {
+            background: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            color: #666;
+            font-weight: 600;
+            border: 1px solid var(--soft-blue);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .about-content {
+            padding: 0 80px;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 50px;
+        }
+
+        .section-title {
+            font-family: 'Fredoka', sans-serif;
+            color: var(--vibrant-purple);
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: var(--soft-blue);
+            border-radius: 2px;
+        }
+
+        .resume-item {
+            margin-bottom: 18px;
+            padding-left: 15px;
+            border-left: 3px solid var(--soft-pink);
+        }
+
+        .resume-item h4 { color: var(--deep-purple); font-size: 1.05rem; }
+        .resume-item span { color: #888; font-size: 0.8rem; font-weight: 700; }
+        .resume-item p { color: #555; font-size: 0.88rem; margin-top: 4px; line-height: 1.4; }
+
+        .skills-grid { display: flex; flex-wrap: wrap; gap: 8px;  margin-bottom: 20px;}
+        .skill-tag {
+            background: white;
+            padding: 5px 10px;
+            border-radius: 12px;
+            border: 1px solid var(--soft-blue);
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--vibrant-purple);
+           
+        }
+
+        .cert-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .cert-card {
+            background: white;
+            padding: 8px;
+            border-radius: 15px;
+            border: 1px solid var(--glass-border);
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .cert-card:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+
+        .cert-img {
+            width: 100%;
+            height: 70px;
+            background: #f8f8f8;
+            border-radius: 8px;
+            margin-bottom: 6px;
+            object-fit: cover;
+        }
+
+        .cert-card p { font-size: 0.65rem; font-weight: 700; color: #444; line-height: 1.2; }
+
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0; top: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            backdrop-filter: blur(10px);
+            align-items: center; justify-content: center;
+        }
+
+        .modal-content { max-width: 90%; max-height: 90%; border-radius: 15px; }
+
+        .professional-summary {
+            margin-bottom: 30px;
+        }
+
+        .summary-text {
+            color: #555;
+            font-size: 1rem;
+            line-height: 1.6;
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            border: 1px solid var(--soft-blue);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+        }
+
+        .summary-text strong {
+            color: var(--vibrant-purple);
+        }
+
+       
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+   
+        .portfolio-card {
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .fade-out {
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        @media (max-width: 992px) {
+            .profile-header { flex-direction: column; text-align: center; padding: 40px; }
+            .contact-pills { justify-content: center; }
+            .about-content { grid-template-columns: 1fr; padding: 0 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="portfolio-card">
+        <nav>
+            <a href="index.html" class="logo">CESCA<span>.</span></a>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="About me.html">About Me</a></li>
+                <li><a href="Portfolio.html">Portfolio</a></li>
+            </ul>
+        </nav>
+
+        <header class="profile-header">
+            <img src="Assets/aboutMePic.png" alt="Francesca Jamin Patano" class="profile-pic">
+            <div class="profile-info">
+                <p>Computer Engineering Graduate | Digital Content Creator | Aspiring Creative Developer</p>
+                <h1>Francesca Jamin Patano</h1>
+                <div class="contact-pills">
+                    <div class="pill"><i class="fa-solid fa-location-dot"></i> Cavite, Philippines</div>
+                    <div class="pill"><i class="fa-solid fa-envelope"></i> fj091101@gmail.com</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="about-content">
+            <div class="about-main">
+
+                <div class="professional-summary">
+                    <h3 class="section-title">Who I Am</h3>
+                    <p class="summary-text">
+                        I am a <strong>Computer Engineering graduate</strong> with a passion for blending technical logic with creative design. 
+                        With a background spanning <strong>AI data processing</strong> and <strong>multimedia production</strong>, 
+                        I specialize in building efficient systems while maintaining a high standard for visual aesthetics. 
+                        I thrive on continuous learning and applying organized, habit-based growth to every project I undertake.
+                    </p>
+                </div>
+
+              <h3 class="section-title">Professional Experience</h3>
+              <div class="resume-item">
+                  <h4>AI Data Processing Associate (POC)</h4>
+                  <span>Appen Services Philippines | 2024 – Present</span>
+                  <p>
+                      • Delivered <strong>96–99% accuracy</strong> in high-volume <strong>AI dataset refinement</strong>, consistently exceeding performance baselines.<br>
+                      • Serve as the <strong>primary Point of Contact (POC)</strong> for team communications and task assistance.<br>
+                      • Coordinate <strong>new hire onboarding</strong> and facilitate <strong>candidate assessments</strong> to ensure team quality.<br>
+                      • Conduct rigorous <strong>error analysis</strong> and <strong>workflow optimization</strong> to maintain top-tier performance standards.
+                  </p>
+              </div>
+
+              <div class="resume-item">
+                  <h4>Lead Graphic Designer & Co-Manager</h4>
+                  <span>Sanbyaku Printing Services | 2021 – 2024</span>
+                  <p>
+                      • Produced <strong>custom visual designs</strong> for apparel and merchandise utilizing <strong>Adobe Creative Suite</strong> (Photoshop/Illustrator).<br>
+                      • Spearheaded <strong>digital marketing initiatives</strong> to expand local market presence and drive <strong>lead generation</strong> through social media.<br>
+                      • Managed <strong>end-to-end business operations</strong>, including client relationships and project timelines, to ensure high customer satisfaction.<br>
+                      • Oversaw <strong>production quality</strong> and lead generation strategies as a lead operator within a small business environment.
+                  </p>
+              </div>
+
+              <div class="resume-item">
+                  <h4>Customer Care Representative</h4>
+                  <span>Sunlife Financials Global Solutions | 2024</span>
+                  <p>
+                      • Provided high-level support to policyholders, utilizing <strong>empathetic communication</strong> to resolve <strong>complex financial inquiries</strong>.<br>
+                      • Partnered with internal departments to <strong>streamline service delivery</strong> and improve documentation processes.<br>
+                      • Maintained <strong>professional standards</strong> in a fast-paced environment while ensuring high customer satisfaction.
+                  </p>
+              </div>
+
+              <div class="resume-item">
+                  <h4>Finance & Administration | CIS Intern</h4>
+                  <span>SPI Semicon Asia | 2023</span>
+                  <p>
+                      • Assisted in <strong>authoring technical proposals</strong> and managing departmental <strong>data integrity</strong> to support administrative efficiency.<br>
+                      • Maintained office equipment and utilized <strong>Linux environments</strong> for secure and efficient data processing tasks.<br>
+                      • Contributed to <strong>documentation accuracy</strong> and provided technical support within a professional manufacturing environment.
+                  </p>
+              </div>
+              </div>
+
+            <div class="about-sidebar">
+                <h3 class="section-title">Core Skills</h3>
+                <div class="skills-grid">
+                    <div class="skill-tag">Adobe Photoshop/Illustrator</div>
+                    <div class="skill-tag">CapCut & Filmora</div>
+                    <div class="skill-tag">Social Media Management</div>
+                    <div class="skill-tag">Notion Project Management</div>
+                    <div class="skill-tag">Google Apps Script</div>
+                    <div class="skill-tag">AI Tool Integration (Gemini & ChatGPT)</div>
+                    <div class="skill-tag">AI & Data Management</div>
+                    <div class="skill-tag">HTML | CSS | Javascript</div>
+                </div>
+
+                <h3 class="section-title">Soft Skills</h3>
+                <div class="skills-grid">
+                    <div class="skill-tag">Workflow Optimization</div>
+                    <div class="skill-tag">Continuous Learner</div>
+                    <div class="skill-tag">Adaptability</div>
+                    <div class="skill-tag">Disciplined Development</div>
+                    <div class="skill-tag">Proactive Solution-Finding</div>
+                    <div class="skill-tag">Leadership & Coordination</div>
+                    <div class="skill-tag">Analytical Thinking</div>
+                    <div class="skill-tag">Empathetic Communication</div>
+                    <div class="skill-tag">Entrepreneurial Mindset</div>
+                    <div class="skill-tag">Design Thinker</div>
+                </div>
+
+
+                <h3 class="section-title">Education</h3>
+                <div class="resume-item">
+                    <h4>B.S. in Computer Engineering</h4>
+                    <span>AMA Computer College – Cavite | 2024</span>
+                    <p>Graduated with Academic Distinction; DOST Scholar.</p>
+                </div>
+                
+                <div class="resume-item">
+                    <h4>Full-Stack Web Development (Self-Paced)</h4>
+                    <span>The Odin Project | 2026 – Present</span>
+                    <p>
+                        • Strengthening foundations in Intermediate HTML and CSS, with a focus on responsive layout design.<br>
+                        • Building dynamic web applications using JavaScript and integrating back-end logic.<br>
+                        • Practicing version control and collaborative development workflows.
+                    </p>
+                </div>
+
+                <h3 class="section-title">Certifications</h3>
+                <div class="cert-gallery">
+                    <div class="cert-card" onclick="openModal(this)">
+                        <img src="Assets/golden_award.jpg" alt="Golden Award" class="cert-img">
+                        <p>Golden Awardee Annotator</p>
+                    </div>
+                    <div class="cert-card" onclick="openModal(this)">
+                        <img src="Assets/talkshop.jpg" alt="Talkshop" class="cert-img">
+                        <p>Talkshop Competence Enhancement</p>
+                    </div>
+                    <div class="cert-card" onclick="openModal(this)">
+                        <img src="Assets/google_analytics.png" alt="Analytics" class="cert-img">
+                        <p>Google Analytics</p>
+                    </div>
+                    <div class="cert-card" onclick="openModal(this)">
+                        <img src="Assets/smm.jpg" alt="SMM" class="cert-img">
+                        <p>Social Media Management</p>
+                    </div>
+                    <div class="cert-card" onclick="openModal(this)">
+                        <img src="Assets/va_training.jpg" alt="VA Training" class="cert-img">
+                        <p>Introduction to Virtual Assistant</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="imageModal" class="modal" onclick="this.style.display='none'">
+        <img class="modal-content" id="imgFull">
+    </div>
+
+    <script>
+            function openModal(element) {
+                document.getElementById("imageModal").style.display = "flex";
+                document.getElementById("imgFull").src = element.getElementsByTagName('img')[0].src;
+            }
+
+            document.querySelectorAll('nav a').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault(); // Stop the page from changing instantly
+            let target = this.href;
+
+        
+            document.querySelector('.portfolio-card').classList.add('fade-out');
+
+        
+            setTimeout(() => {
+                window.location.href = target;
+            }, 500);
+        });
+    });
+    </script>
+</body>
+</html>
